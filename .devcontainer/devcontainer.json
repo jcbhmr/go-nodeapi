@@ -1,3 +1,6 @@
 {
-    "image": "mcr.microsoft.com/devcontainers/go"
+    "image": "mcr.microsoft.com/devcontainers/go",
+    "features": {
+        "ghcr.io/devcontainers/features/node": {}
+    }
 }

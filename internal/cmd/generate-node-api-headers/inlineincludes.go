@@ -26,8 +26,8 @@ func InlineIncludes(entryName string, resources fs.FS) (string, error) {
 			if len(submatches) != 2 {
 				panic("unexpected regex match: " + match)
 			}
-			header := submatches[1]
-			headerPath := filepath.Join(filepath.Dir(entryName), header)
+			headerName := submatches[1]
+			headerPath := filepath.Join(filepath.Dir(entryName), headerName)
 			content, err := fs.ReadFile(resources, headerPath)
 			if err != nil {
 				if errors.Is(err, fs.ErrNotExist) {
@@ -37,7 +37,7 @@ func InlineIncludes(entryName string, resources fs.FS) (string, error) {
 					return match + " /* ERROR */"
 				}
 			}
-			return "//#region " + header + "\n" + string(content) + "\n//#endregion"
+			return "//#region " + headerName + "\n" + string(content) + "\n//#endregion"
 		})
 		if replaceAllFuncErr != nil {
 			return curr, replaceAllFuncErr

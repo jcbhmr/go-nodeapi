@@ -1,9 +1,7 @@
 package nodeapi_test
 
 import (
-	"errors"
 	"fmt"
-	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -11,40 +9,18 @@ import (
 	"testing/fstest"
 
 	"github.com/jcbhmr/go-nodeapi/v9/internal/dedent"
+	"github.com/jcbhmr/go-nodeapi/v9/internal/findup"
 )
 
-func findUp(target string, startDir string) (path string, found bool, err error) {
-	currDir, err := filepath.Abs(startDir)
-	if err != nil {
-		return "", false, err
-	}
-	for {
-		if currDir == filepath.Dir(currDir) {
-			return "", false, nil
-		}
-		targetPath := filepath.Join(currDir, target)
-		_, err := os.Stat(targetPath)
-		if err != nil {
-			if errors.Is(err, fs.ErrNotExist) {
-				currDir = filepath.Dir(currDir)
-				continue
-			} else {
-				return "", false, err
-			}
-		}
-		return targetPath, true, nil
-	}
-}
-
 var modRoot = func() string {
-	modPath, found, err := findUp("go.mod", "")
+	modPath, found, err := findup.FindUp("go.mod", "")
 	if err != nil {
 		panic(err)
 	}
 	if !found {
 		panic("go.mod not found")
 	}
-	return modPath
+	return filepath.Dir(modPath)
 }()
 
 func tChdirFS(t *testing.T, fsys fstest.MapFS) {

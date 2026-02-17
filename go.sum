@@ -1,2 +1,4 @@
 github.com/hairyhenderson/go-fsimpl v0.3.4 h1:TltHHNe+lVfpFILARmywMsVKUufLsvmHGImKeWbBcwY=
 github.com/hairyhenderson/go-fsimpl v0.3.4/go.mod h1:lSJGcwmF3WsKbZHDE1cD2pD5+qOGnnvQ/I3Es7y/xUE=
+golang.org/x/mod v0.33.0 h1:tHFzIWbBifEmbwtGz65eaWyGiGZatSrT9prnU8DbVL8=
+golang.org/x/mod v0.33.0/go.mod h1:swjeQEj+6r7fODbD2cqrnje9PnziFuw4bmLbBZFrQ5w=

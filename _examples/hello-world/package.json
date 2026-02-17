@@ -1,6 +1,0 @@
-{
-    "type": "module",
-    "scripts": {
-        "build": "go build -buildmode c-shared -o hello-world.node ."
-    }
-}
